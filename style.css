@@ -1,0 +1,149 @@
+:root{
+  --accent-1: #FF7A18; /* primary orange */
+  --accent-2: #FFB36A; /* secondary orange */
+  --muted: #6b7280;
+  --card-bg: #ffffff;
+}
+
+html,body{
+  height:100%;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  background: linear-gradient(180deg, #fff 0%, #fffbf7 100%);
+  color: #111827;
+}
+
+/* Hero */
+.hero{
+  background: linear-gradient(135deg, rgba(255,122,24,0.06), rgba(255,179,106,0.03));
+  border: 1px solid rgba(255,122,24,0.06);
+}
+.hero .display-5{
+  color: #2b2b2b;
+  font-weight:800;
+}
+.hero p.lead{ color:var(--muted); }
+
+/* Accent buttons */
+.btn-accent{
+  background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+  border: none;
+  color: white;
+  box-shadow: 0 6px 18px rgba(255,122,24,0.18);
+}
+.btn-accent:hover{ transform: translateY(-2px); }
+
+.btn-outline-accent{
+  border: 1px solid var(--accent-1);
+  color: var(--accent-1);
+  background: transparent;
+}
+.btn-outline-accent:hover{ background: rgba(255,122,24,0.06); }
+
+/* Cards and calculator */
+#calculadora-z .card{
+  border-left: 6px solid var(--accent-1);
+  box-shadow: 0 8px 30px rgba(17,24,39,0.04);
+}
+#calculadora-z .card-header{
+  background: linear-gradient(90deg, rgba(255,122,24,0.06), rgba(255,179,106,0.03));
+  border-bottom: none;
+  font-weight:600;
+  color: #2b2b2b;
+}
+
+/* Sidebar custom */
+.custom-sidebar .offcanvas-body{ padding:0.5rem; }
+.custom-sidebar .accordion-button{ color:#2b2b2b; }
+
+/* Tables */
+.table thead th{ background: linear-gradient(90deg, rgba(255,122,24,0.04), transparent); }
+
+/* Headings */
+h1,h2,h3{ letter-spacing: -0.3px; }
+
+/* Responsive tweaks */
+@media (max-width: 767px){
+  .hero{ padding:1.25rem; }
+  .hero-decor{ display:none !important; }
+}
+
+/* Tiny flourish */
+footer p{ color: var(--muted); }
+
+/* Utility to emphasize inline math or formulas */
+.math-highlight{ background: linear-gradient(90deg, rgba(255,122,24,0.08), rgba(255,179,106,0.03)); padding:0.06rem 0.28rem; border-radius:6px; }
+
+/* Accessibility: focus visible for keyboard users */
+:focus{ outline: 3px solid rgba(255,122,24,0.14); outline-offset: 2px; }
+
+/* Navbar accent and accordion inside navbar */
+.navbar-accent{
+  background: linear-gradient(90deg, rgba(255,122,24,0.03), rgba(255,179,106,0.02));
+}
+.navbar-accent .navbar-brand{ font-weight:700; color: #1f2937; }
+.navbar-accent .navbar-toggler{ border: none; color: var(--accent-1); }
+.navbar-accent .accordion-button{
+  background: transparent;
+  color: #1f2937;
+  font-weight:600;
+}
+.navbar-accent .accordion-button:not(.collapsed){
+  background: rgba(255,122,24,0.06);
+}
+.navbar-accent .nav-link{ color: #1f2937; padding-left:0; }
+
+/* Improve spacing in navbar on small screens */
+@media (max-width: 991px){
+  .navbar-accent .accordion-body{ padding: 0.5rem 1rem; }
+}
+
+/* Dropdown appearance */
+.navbar-accent .dropdown-menu{
+  border: 1px solid rgba(255,122,24,0.12);
+  box-shadow: 0 10px 30px rgba(17,24,39,0.06);
+  background: linear-gradient(180deg, #fff, #fffaf5);
+  min-width: 220px;
+}
+.navbar-accent .dropdown-item{
+  color: #1f2937;
+}
+.navbar-accent .dropdown-item:hover{ background: rgba(255,122,24,0.06); }
+
+/* Ensure collapse doesn't cover content excessively on mobile */
+.navbar-accent .collapse{
+  background: transparent;
+}
+
+/* Toggler icon style */
+.navbar-accent .navbar-toggler-icon i{ font-size: 1.25rem; color: var(--accent-1); }
+
+/* Section card style */
+.section-card{
+  background: linear-gradient(180deg, rgba(255,250,244,0.9), #ffffff);
+  border-left: 6px solid var(--accent-2);
+  padding: 1.25rem;
+}
+.section-card + .section-card{ margin-top: 1rem; }
+
+/* Reduce visual weight for nested cards (like the calculator) */
+.section-card .card{ border-left-width: 4px; }
+
+/* Calculator tweaks to match site style */
+#calculadora-z .card-body{ background: linear-gradient(180deg, rgba(255,255,255,0.98), #fffaf7); }
+#calculadora-z .form-label{ font-weight:600; color: #263238; }
+#calculadora-z .form-control, #calculadora-z .form-select{
+  border-color: rgba(255,122,24,0.12);
+  box-shadow: none;
+}
+#calculadora-z .form-control:focus, #calculadora-z .form-select:focus{
+  border-color: var(--accent-1);
+  box-shadow: 0 6px 18px rgba(255,122,24,0.12);
+}
+#calculadora-z .btn-accent{ padding: 0.5rem 1rem; }
+#calculadora-z .btn-outline-accent{ background: transparent; border-color: var(--accent-1); color: var(--accent-1); }
+#calculadora-z .small.text-muted{ color: #6b7280; }
+
+@media (max-width: 767px){
+  /* Stack inputs full width on small screens */
+  #zForm .col-md-6{ flex: 0 0 100%; max-width: 100%; }
+}
